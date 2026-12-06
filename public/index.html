@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitRoom — Try it on before you buy it</title>
+<meta name="description" content="FitRoom is an AI virtual fitting room powered by the Clothsy AI try-on API. Upload your photo, pick a garment, see it on you before you buy.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">👗 FitRoom</span>
+    <span class="tagline">Try it on before you buy it</span>
+  </div>
+  <div class="top-right">
+    <span class="pill track">Try-On Commerce · HackTheFashion Global'26</span>
+    <span class="pill" id="apiStatus">Checking API…</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>See it on <em>you</em> — before you buy it</h1>
+    <p class="sub">Online shopping is guesswork. Upload a photo, pick a garment, and our AI fitting room
+      shows you wearing it in under a minute — so you buy with confidence and return less.</p>
+    <div class="hero-stats">
+      <div><strong>3 steps</strong><span>photo → pick → try on</span></div>
+      <div><strong>~30 sec</strong><span>per AI try-on</span></div>
+      <div><strong>6 looks</strong><span>in the launch catalogue</span></div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <!-- STEP 1 : PHOTO -->
+    <div class="card" id="stepPhoto">
+      <h2><span class="step-num">1</span> Your photo</h2>
+      <p class="hint">One adult, full-length, facing the camera. Your photo is sent only to the
+        Clothsy AI try-on service to generate the try-on, and is never stored by us.</p>
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="photoInput" accept="image/jpeg,image/png" hidden>
+        <div id="dropzoneEmpty">
+          <div class="drop-icon">📷</div>
+          <p><strong>Drop a photo here</strong> or <button type="button" class="link" id="browseBtn">browse files</button></p>
+          <p class="small">JPEG or PNG, up to 4 MB</p>
+        </div>
+        <img id="photoPreview" alt="Your photo" hidden>
+      </div>
+      <div class="photo-actions">
+        <button type="button" class="btn ghost" id="sampleBtn">Use sample photo</button>
+        <button type="button" class="btn ghost" id="clearPhotoBtn" hidden>Remove photo</button>
+      </div>
+      <label class="consent">
+        <input type="checkbox" id="consentBox">
+        <span>I confirm I am an adult and I agree to my photo being processed by the Clothsy AI
+          try-on service to generate this try-on.</span>
+      </label>
+    </div>
+
+    <!-- STEP 2 : GARMENT -->
+    <div class="card" id="stepGarment">
+      <h2><span class="step-num">2</span> Pick a garment</h2>
+      <p class="hint">Tap a garment to select it. Every item shows its fit note — the same guidance
+        a store assistant would give you.</p>
+      <div class="catalog" id="catalog"><p class="loading">Loading catalogue…</p></div>
+    </div>
+  </section>
+
+  <!-- STEP 3 : TRY ON -->
+  <section class="card tryon-card">
+    <h2><span class="step-num">3</span> Try it on</h2>
+    <button type="button" class="btn primary big" id="tryonBtn" disabled>✨ Try it on me</button>
+    <p class="small" id="tryonHint">Upload your photo, tick the consent box and pick a garment to start.</p>
+    <div class="progress" id="progress" hidden>
+      <div class="spinner"></div>
+      <div>
+        <p id="progressText">Uploading your photo…</p>
+        <p class="small">Powered by the Clothsy AI try-on API · usually under 30 seconds</p>
+      </div>
+    </div>
+    <p class="error" id="tryonError" hidden></p>
+
+    <div class="result" id="result" hidden>
+      <div class="result-head">
+        <h3 id="resultTitle">Your try-on</h3>
+        <span class="pill ai-badge">🤖 AI-generated image · Clothsy AI</span>
+        <span class="pill demo-badge" id="demoBadge" hidden>DEMO PREVIEW — not a real try-on</span>
+      </div>
+      <div class="compare" id="compare">
+        <img id="beforeImg" alt="Before — your photo">
+        <div class="after-wrap" id="afterWrap">
+          <img id="afterImg" alt="After — AI try-on result">
+        </div>
+        <input type="range" id="compareSlider" min="0" max="100" value="50" aria-label="Compare before and after">
+        <span class="compare-label left">Before</span>
+        <span class="compare-label right">Try-on</span>
+      </div>
+      <p class="small" id="resultNote"></p>
+      <div class="result-actions">
+        <button type="button" class="btn primary" id="saveLookBtn">💾 Save to my looks</button>
+        <button type="button" class="btn ghost" id="tryAnotherBtn">Try another garment</button>
+        <a class="btn ghost" id="downloadBtn" href="#" download="fitroom-tryon.jpg">⬇ Download result</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOOKBOOK -->
+  <section class="card">
+    <h2>👗 My looks <span class="small">(saved on this device)</span></h2>
+    <p class="hint">Save the outfits you love and compare them side by side before you decide.
+      Looks are stored only in your browser.</p>
+    <div class="lookbook" id="lookbook">
+      <p class="empty">No saved looks yet — try something on and save it here.</p>
+    </div>
+  </section>
+
+  <section class="card value">
+    <h2>Why try before you buy?</h2>
+    <ul>
+      <li><strong>Buy with confidence.</strong> See the fit, the length and the colour on your own body — not on a model.</li>
+      <li><strong>Build outfits, not impulse buys.</strong> Save looks to your lookbook and compare them before checkout.</li>
+      <li><strong>Fewer returns.</strong> When shoppers see the real fit first, fewer orders come back — better for your wallet and the planet.</li>
+    </ul>
+    <p class="small">FitRoom is a HackTheFashion Global'26 entry (Try-On Commerce track), built on the
+      Clothsy AI virtual try-on API. Try-on images are AI-generated and labelled as such.
+      Only use photos of people who have given consent; never photos of minors.</p>
+  </section>
+</main>
+
+<footer>
+  <p>FitRoom · built by 白泽 (Bai Ze) for HackTheFashion Global'26 · Try-on engine: Clothsy AI</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

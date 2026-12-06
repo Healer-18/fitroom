@@ -1,0 +1,1 @@
+{"description":"FitRoom — AI virtual fitting room built on the Clothsy AI try-on API. HackTheFashion Global'26 (Try-On Commerce track).","engines":{"node":">=18"},"name":"fitroom","private":true,"scripts":{"start":"node server.js"},"type":"commonjs","version":"0.1.0"}
